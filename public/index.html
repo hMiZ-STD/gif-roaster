@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIF Roaster — AI-Powered Roast Machine</title>
+  <meta name="description" content="Search any GIF and watch Gemini AI absolutely destroy it with a savage, context-aware roast. Space + F1 themed AI web app.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated starfield -->
+  <div class="stars-bg" id="stars-bg" aria-hidden="true"></div>
+  <!-- Nebula / atmosphere overlay -->
+  <div class="nebula-overlay" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <!-- ════════════ HEADER ════════════ -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-flame-wrap">
+            <span class="logo-flame">🔥</span>
+          </div>
+          <div class="logo-text-stack">
+            <span class="logo-sub">AI-POWERED</span>
+            <span class="logo-main">GIF ROASTER</span>
+          </div>
+        </div>
+        <p class="tagline">Search any GIF &nbsp;·&nbsp; Watch AI destroy it</p>
+        <div class="header-rule"></div>
+      </div>
+    </header>
+
+    <!-- ════════════ SEARCH ════════════ -->
+    <section class="search-section" aria-label="GIF Search">
+      <div class="search-wrap">
+        <div class="search-bar" id="search-bar">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder='Search GIFs… try "F1 crash", "dog fail", "cat"'
+            autocomplete="off"
+            aria-label="Search GIFs"
+          />
+          <button id="search-btn" class="search-btn" aria-label="Search">
+            <span class="search-btn-text">LAUNCH</span>
+            <span class="search-btn-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="quick-tags" role="list" aria-label="Quick search tags">
+          <span class="quick-label">Quick fire:</span>
+          <button class="qtag" data-q="F1 crash" role="listitem">🏎️ F1 Crash</button>
+          <button class="qtag" data-q="epic fail" role="listitem">💀 Epic Fail</button>
+          <button class="qtag" data-q="cat confused" role="listitem">🐱 Confused Cat</button>
+          <button class="qtag" data-q="celebration" role="listitem">🎉 Celebration</button>
+          <button class="qtag" data-q="disappointment" role="listitem">😞 Disappointment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════ GIF GRID ════════════ -->
+    <section class="gif-section" id="gif-section" hidden aria-label="GIF search results">
+      <div class="sec-label">
+        <span class="sec-label-dot"></span>
+        SELECT TARGET
+        <span class="sec-label-dot"></span>
+      </div>
+      <div class="gif-grid" id="gif-grid" role="list" aria-label="GIF results"></div>
+    </section>
+
+    <!-- ════════════ ROAST PANEL ════════════ -->
+    <section class="roast-panel" id="roast-panel" hidden aria-label="Roast configuration">
+      <div class="panel-glass">
+
+        <!-- Selected GIF preview -->
+        <div class="selected-gif-zone">
+          <div class="target-badge">🎯 TARGET ACQUIRED</div>
+          <div class="selected-gif-frame">
+            <img id="selected-gif" src="" alt="Selected GIF for roasting" class="selected-gif-img">
+          </div>
+          <button id="change-gif-btn" class="change-gif-btn" aria-label="Change selected GIF">✕ Change Target</button>
+        </div>
+
+        <div class="panel-divider" aria-hidden="true"></div>
+
+        <!-- Spiciness selector -->
+        <div class="spice-zone">
+          <div class="spice-label">
+            <span aria-hidden="true">🌡️</span>
+            SELECT ROAST MODE
+          </div>
+          <div class="spice-options" id="spice-options" role="radiogroup" aria-label="Roast mode">
+
+            <button class="spice-card" data-mode="mild" id="spice-mild"
+                    role="radio" aria-checked="false" aria-label="Mild roast mode">
+              <span class="spice-emoji" aria-hidden="true">🌶️</span>
+              <span class="spice-name">MILD</span>
+              <span class="spice-desc">Light teasing</span>
+            </button>
+
+            <button class="spice-card active" data-mode="savage" id="spice-savage"
+                    role="radio" aria-checked="true" aria-label="Savage roast mode">
+              <span class="spice-emoji" aria-hidden="true">💀</span>
+              <span class="spice-name">SAVAGE</span>
+              <span class="spice-desc">Zero mercy</span>
+            </button>
+
+            <button class="spice-card" data-mode="team_principal" id="spice-team"
+                    role="radio" aria-checked="false" aria-label="Steiner mode">
+              <span class="spice-emoji" aria-hidden="true">🏎️</span>
+              <span class="spice-name">STEINER MODE</span>
+              <span class="spice-desc">Guenther is furious</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Roast button -->
+        <button id="roast-btn" class="roast-btn" aria-label="Roast this GIF">
+          <span class="roast-btn-flame" aria-hidden="true">🔥</span>
+          <span class="roast-btn-label">ROAST THIS GIF</span>
+          <span class="roast-btn-arrow" aria-hidden="true">→</span>
+          <div class="roast-btn-shine" aria-hidden="true"></div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ════════════ RPM / LOADING ════════════ -->
+    <section class="rpm-section" id="rpm-section" hidden aria-live="polite" aria-label="Processing status">
+      <div class="rpm-label" id="rpm-label">ANALYZING GIF FRAMES…</div>
+
+      <div class="rpm-gauge-container">
+        <canvas id="rpm-canvas" width="340" height="210" aria-label="Harshness gauge"></canvas>
+        <div class="rpm-center-info">
+          <div class="rpm-number" id="rpm-number">00</div>
+          <div class="rpm-unit-label">HARSHNESS</div>
+        </div>
+      </div>
+
+      <div class="rpm-steps" aria-label="Processing steps">
+        <div class="rpm-step active" id="step-1">
+          <span class="step-dot"></span>
+          <span>Extracting frames</span>
+        </div>
+        <div class="rpm-step" id="step-2">
+          <span class="step-dot"></span>
+          <span>Gemini analyzing</span>
+        </div>
+        <div class="rpm-step" id="step-3">
+          <span class="step-dot"></span>
+          <span>Crafting roast</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════ ROAST OUTPUT ════════════ -->
+    <section class="roast-output" id="roast-output" hidden aria-label="Roast result" aria-live="polite">
+
+      <div class="output-topbar">
+        <span class="output-title">🔥 THE VERDICT</span>
+        <div class="harshness-pill" id="harshness-pill">
+          <span class="harshness-icon" aria-hidden="true">⚡</span>
+          <span id="harshness-val">--</span>
+          <span>/100</span>
+        </div>
+      </div>
+
+      <div class="roast-card">
+        <div class="roast-thumb-col">
+          <img id="roast-gif-thumb" src="" alt="Roasted GIF" class="roast-thumb-img">
+        </div>
+        <div class="roast-text-col">
+          <div class="roast-mode-tag" id="roast-mode-tag">SAVAGE MODE</div>
+          <div class="roast-text" id="roast-text">
+            <span class="typing-cursor" id="typing-cursor">▋</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="output-actions">
+        <button id="download-btn" class="btn-download" hidden aria-label="Download roast card as image">
+          <span aria-hidden="true">📥</span> DOWNLOAD CARD
+        </button>
+        <button id="new-roast-btn" class="btn-new" aria-label="Roast another GIF">
+          <span aria-hidden="true">🔄</span> ROAST ANOTHER
+        </button>
+      </div>
+
+    </section>
+
+  </div><!-- /.app -->
+
+  <!-- Hidden canvas for GIF frame extraction -->
+  <canvas id="frame-canvas" style="display:none;" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
